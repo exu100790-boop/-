@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/14 擁抱情人節快樂</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f8effc 0%, #eadcf5 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      padding: 20px;
+      color: #3d314a;
+    }
+    .scene {
+      width: 100%;
+      max-width: 420px;
+      height: 580px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(74, 53, 92, 0.15);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      background: #fffdff;
+      border: 1px solid rgba(190, 155, 220, 0.35);
+    }
+    /* 封面 */
+    .card-front {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #fffdff 0%, #f4eafc 100%);
+    }
+    .front-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.5;
+      color: #2f223d;
+    }
+    .tap-hint {
+      margin-top: 32px;
+      font-size: 13px;
+      color: #7b6691;
+      background: rgba(190, 155, 220, 0.22);
+      padding: 8px 18px;
+      border-radius: 999px;
+      animation: pulse 2s infinite;
+    }
+    /* 內頁 */
+    .card-back {
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+    .back-header {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2f223d;
+      border-bottom: 1px dashed #d8c6e8;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .message-body {
+      flex: 1;
+      overflow-y: auto;
+      font-size: 15px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding-right: 6px;
+      color: #3d314a;
+    }
+    .message-body::-webkit-scrollbar { width: 4px; }
+    .message-body::-webkit-scrollbar-thumb { background: #cbb4e0; border-radius: 4px; }
+    .signature {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #d8c6e8;
+      text-align: right;
+      font-weight: 600;
+      font-size: 15px;
+      color: #5e4875;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene" onclick="document.getElementById('card').classList.toggle('is-flipped')">
+    <div class="card" id="card">
+      <!-- 封面 -->
+      <div class="card-face card-front">
+        <h1 class="front-title" id="frontTitle"></h1>
+        <div class="tap-hint">點擊卡片翻開閱讀</div>
+      </div>
+
+      <!-- 內頁 -->
+      <div class="card-face card-back">
+        <div class="back-header" id="backTitle"></div>
+        <div class="message-body" id="messageBody"></div>
+        <div class="signature" id="signature"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CARD_DATA = {
+      title: "寶寶今天是12/14擁抱情人節快樂",
+      message: `寶寶今天是12/14擁抱情人節快樂，我可能不會再像之前一樣給妳買那麼多東西娃娃糖果什麼的了，我慢慢的發現那些好像都只是暫時的，娃娃會掉還很不實用糖果妳慢慢戒了，現在都偏向給妳買衣服之類的，錢存起來之後也會有大用也能在比較緊急的時候撥出來，對了對了～希望妳不要忘記我每天都有想妳愛妳喜歡妳，我有時候沒說不是忘記了是因為妳好像膩了，但是但是我還是很愛妳的喔！！還有今天之後妳還要開開心心喔，我今後還會認真，但妳可能會承受不住會受不了，我還想在幫妳做豪～～多豪多事喔～記得我愛妳😘`,
+      signature: "許恩睿"
+    };
+
+    document.getElementById("frontTitle").textContent = CARD_DATA.title;
+    document.getElementById("backTitle").textContent = CARD_DATA.title;
+    document.getElementById("messageBody").textContent = CARD_DATA.message;
+    document.getElementById("signature").textContent = CARD_DATA.signature;
+  </script>
+</body>
+</html>
